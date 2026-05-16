@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My One And Only ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffb3c1;
+            --bg-color: #fff0f3;
+            --text-color: #590d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto; 
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* شاشة قفل الصفحة بالباسورد */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .lock-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 340px;
+        }
+
+        .lock-box h3 {
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .lock-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            outline: none;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .lock-box input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .lock-box button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .lock-box button:hover {
+            background: #ff1a43;
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* العداد التنازلي في الأعلى */
+        .countdown-container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+            backdrop-filter: blur(5px);
+            width: 100%;
+            max-width: 400px;
+            margin: 10px auto 15px auto;
+        }
+
+        .countdown-title {
+            color: var(--text-color);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        #timer {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-box span:last-child {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            color: #a71e3d;
+        }
+
+        /* تنسيق الجملة تحت العداد */
+        .dedication {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 6px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.05);
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        /* حاوية الظرف */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+            margin-bottom: 20px;
+            width: 320px;
+            height: 220px;
+        }
+
+        .envelope {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* أجنحة الظرف */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            z-index: 13;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 110px solid #ff85a1;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            bottom: 0;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            z-index: 13;
+            border-top: 110px solid transparent;
+            border-bottom: 110px solid transparent;
+            border-left: 160px solid #ffa6c9;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+            left: 0;
+        }
+
+        /* غطاء الظرف */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid var(--primary-color);
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 14;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 9;
+        }
+
+        /* الرسالة بالداخل - تفتح للأسفل */
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            background: white;
+            border-radius: 8px;
+            padding: 25px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+            z-index: 8;
+            opacity: 0;
+            transform: translateY(0);
+            color: var(--text-color);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* تأثير الفتح والنزول للأسفل */
+        .envelope-wrapper.open .letter {
+            opacity: 1;
+            transform: translateY(230px); 
+            pointer-events: auto; 
+            position: relative; 
+            margin-bottom: 60px;
+            z-index: 15; 
+        }
+
+        .letter h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px dashed var(--secondary-color);
+            padding-bottom: 8px;
+        }
+
+        .letter p {
+            white-space: pre-line;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* القلب النابض */
+        .heart-btn {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            font-size: 2rem;
+            color: #ff0a54;
+            transition: opacity 0.3s ease;
+            animation: pulse 1.5s infinite;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .heart-btn {
+            opacity: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.15); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* نص التلميح */
+        .hint {
+            margin-top: 15px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.7;
+            text-align: center;
+        }
+
+        /* البلالين في الخلفية */
+        .balloon-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp 12s linear infinite;
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 22px;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 8px solid inherit;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -35px;
+            left: 25px;
+            width: 1px;
+            height: 30px;
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة القفل بالباسورد -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-box">
+            <h3>🔒 يرجى إدخال رمز الدخول</h3>
+            <input type="password" id="passwordInput" placeholder="ادخل كلمة السر هنا..." onkeypress="handleKeyPress(event)">
+            <button onclick="checkPassword()">دخول</button>
+            <div class="error-msg" id="errorMsg">❌ الرقم السري غير صحيح، حاول تاني!</div>
+        </div>
+    </div>
+
+    <!-- العداد التنازلي في الأعلى -->
+    <div class="countdown-container">
+        <div class="countdown-title">❤️ Countdown to May 17, 2026 ❤️</div>
+        <div id="timer">
+            <div class="time-box"><span id="days">00</span><span>Days</span></div>
+            <div class="time-box"><span id="hours">00</span><span>Hours</span></div>
+            <div class="time-box"><span id="minutes">00</span><span>Mins</span></div>
+            <div class="time-box"><span id="seconds">00</span><span>Secs</span></div>
+        </div>
+    </div>
+
+    <!-- الإهداء تحت العداد مباشرة -->
+    <div class="dedication">TO MEMI MYLOVE ❤️</div>
+
+    <!-- منطقة الظرف والرسالة لأسفل -->
+    <div class="main-content">
+        <div class="envelope-wrapper" id="envelopeWrapper" onclick="toggleEnvelope()">
+            <div class="flap"></div>
+            <div class="envelope"></div>
+            <div class="heart-btn">❤️</div>
+            
+            <div class="letter" id="letter">
+                <h2>Happy Birthday, Beautiful! ✨</h2>
+                <p>Happy birthday to the most important person in my life. I'm not into those fake cheesy words, but today I have to tell you what's in my heart.
+
+                I look around and I realize that without you I’d be in a totally different place. You’ve been my backbone when everything was falling apart. When I was struggling and stressed out, you’ve been the only one who didn’t complain or walk away.
+
+                You’ve stood by me like a real one, and you’ve always had my back when things got ugly. You never let me down, and you always pushed me to look forward and keep moving. A man is nothing without a strong woman next to him and you’ve been that strength for me.
+
+                Thank you for your patience, for your support, and for always being there. I see everything you do for us, and I value it more than you know. I pray to God that we finish this journey together and that you stay in my life forever. 
+
+                Happy birthday, my one and only. ❤️</p>
+            </div>
+        </div>
+        <div class="hint" id="hint">Tap anywhere on the envelope to open your gift</div>
+    </div>
+
+    <div class="balloon-container" id="balloonContainer"></div>
+
+    <script>
+        // دالة التحقق من الباسورد
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const lockScreen = document.getElementById('lockScreen');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            // الباسورد هنا هو 175 (تقدر تغيره للرقم اللي تحبه)
+            if(input === "BHBK") {
+                lockScreen.style.opacity = "0";
+                setTimeout(() => {
+                    lockScreen.style.display = "none";
+                }, 500);
+            } else {
+                errorMsg.style.display = "block";
+                document.getElementById('passwordInput').value = "";
+            }
+        }
+
+        // عشان يفتح برضه لو داس Enter من الكيبورد
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        }
+
+        function toggleEnvelope() {
+            const wrapper = document.getElementById('envelopeWrapper');
+            const hint = document.getElementById('hint');
+            
+            wrapper.classList.toggle('open');
+            
+            if(wrapper.classList.contains('open')) {
+                hint.style.visibility = 'hidden';
+            } else {
+                hint.style.visibility = 'visible';
+            }
+        }
+
+        // العداد التنازلي لـ 17 مايو 2026
+        const targetDate = new Date("May 17, 2026 00:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+
+        // البلالين
+        const container = document.getElementById('balloonContainer');
+        const colors = ['#ff4d6d', '#ff758f', '#ff85a1', '#7209b7', '#4361ee'];
+        function createBalloon() {
+            const b = document.createElement('div');
+            b.classList.add('balloon');
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            b.style.left = Math.random() * 100 + '%';
+            b.style.backgroundColor = color;
+            b.style.borderBottomColor = color;
+            b.style.animationDuration = (8 + Math.random() * 6) + 's';
+            container.appendChild(b);
+            setTimeout(() => b.remove(), 14000);
+        }
+        setInterval(createBalloon, 700);
+    </script>
+</body>
+</html>
